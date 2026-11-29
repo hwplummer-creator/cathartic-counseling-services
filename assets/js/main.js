@@ -40,3 +40,18 @@
     });
   }
 })();
+
+// Background videos: respect "reduce motion" and save battery when off-screen
+(function () {
+  var vids = document.querySelectorAll('video.bgvid');
+  if (!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function (v) {
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+      }).observe(v);
+    }
+  });
+})();
