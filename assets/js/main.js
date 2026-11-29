@@ -41,17 +41,35 @@
   }
 })();
 
-// Background videos: respect "reduce motion" and save battery when off-screen
+// Background videos: lazy-load below-the-fold clips, respect "reduce motion",
+// and pause anything scrolled off-screen to save battery and data.
 (function () {
   var vids = document.querySelectorAll('video.bgvid');
   if (!vids.length) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  vids.forEach(function (v) {
-    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
-      }).observe(v);
+  var hasIO = 'IntersectionObserver' in window;
+
+  function load(v) {
+    if (v.dataset.loaded) return;
+    if (v.dataset.poster) v.poster = v.dataset.poster;
+    if (!reduce) {
+      v.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.dataset.src; });
+      v.load();
     }
+    v.dataset.loaded = '1';
+  }
+  function play(v) { if (reduce) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  vids.forEach(function (v) {
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
+    if (!hasIO) { load(v); play(v); return; }
+    // start fetching a little before the clip scrolls into view
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) { if (e.isIntersecting) { load(v); obs.disconnect(); } });
+    }, { rootMargin: '400px 0px' }).observe(v);
+    // play only while visible
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { load(v); play(v); } else v.pause(); });
+    }).observe(v);
   });
 })();
