@@ -15,11 +15,15 @@ Static website for Cathartic Counseling Services, PLLC (Harrisburg, NC). Plain H
 ├── .nojekyll             Tells GitHub Pages to serve files as-is
 └── assets/
     ├── css/styles.css    All site styles
-    ├── js/main.js        Mobile menu, breathing animation, "What's weighing on you?" picker
-    └── images/
-        ├── logo.png
-        ├── favicon-32.png
-        └── apple-touch-icon.png
+    ├── js/main.js        Mobile menu, breathing animation, picker, background-video handling
+    ├── images/
+    │   ├── logo.png, favicon-32.png, apple-touch-icon.png
+    │   ├── blue-butterfly.jpg   (Services page banner)
+    │   └── calm-armchair.jpg    (Fees page banner)
+    └── video/
+        ├── clouds.mp4 + poster          (Home: hero background)
+        ├── sunlight-trees.mp4 + poster  (Home: "Cathartic" quote background)
+        └── monarch-flight.mp4 + poster  (Home: "Ready to emerge?")
 ```
 
 ## Publish on GitHub Pages
@@ -49,3 +53,17 @@ Search the HTML files for `[` to find every placeholder, including:
 Have Paulette review all copy written in her voice (quotes, picker notes, bio).
 
 To swap a photo placeholder for an image, put the file in `assets/images/` and replace the placeholder `<div>` with an `<img src="assets/images/your-photo.jpg" alt="Description" style="…same size styles…">`.
+
+## Stock media credits
+
+Free to use commercially; attribution not required, but credited here for good practice.
+
+| File | Source | License |
+|---|---|---|
+| blue-butterfly.jpg | Joe Dudeck, Unsplash: unsplash.com/photos/eolJEhyG3ow | Unsplash License |
+| calm-armchair.jpg | Joshua Lawrence, Unsplash: unsplash.com/photos/SoIVYqEgnRQ | Unsplash License |
+| clouds.mp4 | Mixkit: "White clouds moving across a clear blue sky" (51102) | Mixkit Stock Video Free License |
+| sunlight-trees.mp4 | Mixkit: "Sunlight Through Tree Branches" (101527) | Mixkit Stock Video Free License |
+| monarch-flight.mp4 | Mixkit: "Monarch butterfly takes flight" (4276) | Mixkit Stock Video Free License |
+
+Videos are muted, loop, pause when scrolled out of view, and don't play for visitors who have "reduce motion" turned on.
