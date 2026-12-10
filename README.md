@@ -11,10 +11,13 @@ Static website for Cathartic Counseling Services, PLLC (Harrisburg, NC). Plain H
 ├── services.html         Services
 ├── fees.html             Fees & FAQ
 ├── contact.html          Contact
+├── privacy-practices.html  HIPAA Notice of Privacy Practices (required; linked in every footer)
+├── privacy.html          Website privacy policy
 ├── 404.html              Page-not-found
 ├── .nojekyll             Tells GitHub Pages to serve files as-is
 └── assets/
-    ├── css/styles.css    All site styles
+    ├── css/styles.css    All site styles (includes the self-hosted font definitions)
+    ├── fonts/            Cormorant Garamond, Inter, Allura (served from this site, no Google requests)
     ├── js/main.js        Mobile menu, breathing animation, picker, background-video handling
     ├── images/
     │   ├── logo.png, favicon-32.png, apple-touch-icon.png
@@ -41,6 +44,13 @@ In **Settings → Pages → Custom domain**, enter the domain (for example `cath
 ## Booking and client portal
 
 All booking, messaging and sign-in buttons link to the practice's SimplePractice portal (`cathartic.clientsecure.me`), so nothing on this site collects personal or health information.
+
+## Privacy & HIPAA notes
+
+- This site collects no personal or health information: no forms, cookies, analytics or tracking. All private activity happens in the SimplePractice client portal (covered by SimplePractice's business associate agreement).
+- Fonts, images and videos are all hosted on this site, so visitors' browsers make no requests to Google or other third parties.
+- **Do not add** Google Analytics, Meta/Facebook Pixel, chat widgets, embedded forms or other trackers without first reviewing HIPAA guidance and updating `privacy.html`.
+- `privacy-practices.html` is based on the HHS model Notice of Privacy Practices. **Before launch, Paulette must** compare it with the notice clients sign in SimplePractice (they must match), fill in the effective date and Privacy Officer contact, and confirm the state-law and substance-use-records sections.
 
 ## Before launch: fill in the placeholders
 
