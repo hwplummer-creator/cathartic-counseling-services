@@ -18,6 +18,7 @@ Static website for Cathartic Counseling Services, PLLC (Harrisburg, NC). Plain H
     ├── js/main.js        Mobile menu, breathing animation, picker, background-video handling
     ├── images/
     │   ├── logo.png, favicon-32.png, apple-touch-icon.png
+    │   ├── dr-dee.jpg, dr-dee-sm.jpg  (Dr. Dee's headshot: About, Home, Services)
     │   ├── blue-butterfly.jpg   (Services page banner)
     │   └── calm-armchair.jpg    (Fees page banner)
     └── video/
@@ -47,10 +48,9 @@ Search the HTML files for `[` to find every placeholder, including:
 - Phone, email, street address, ZIP, office hours
 - Session fees and lengths, insurance accepted, sliding scale, payments, cancellation policy, wait time
 - Education, therapy approaches, memberships, and parts of Paulette's bio
-- The second clinician's name, credentials, photo and bio
 - Photos (portrait, office, map) and the welcome video
 
-Have Paulette review all copy written in her voice (quotes, picker notes, bio).
+Have Paulette review all copy written in her voice (quotes, picker notes, bio), and have Dr. Dee review her profile and the Services descriptions for trauma recovery, eating disorders and holistic care.
 
 To swap a photo placeholder for an image, put the file in `assets/images/` and replace the placeholder `<div>` with an `<img src="assets/images/your-photo.jpg" alt="Description" style="…same size styles…">`.
 
